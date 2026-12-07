@@ -1,4 +1,3 @@
-
 name: Build Zad Al Muslim APK
 
 on:
@@ -24,10 +23,13 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 11076708
+          packages: 'platforms;android-34 build-tools;34.0.0'
 
       - name: Extract project
         run: |
-          mkdir project
+          mkdir -p project
           unzip -q 7-d-c-2026-14-52-02.zip -d project
 
       - name: Set up Gradle
